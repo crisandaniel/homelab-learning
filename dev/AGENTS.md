@@ -39,34 +39,42 @@ The capstone project (end of stage 6) gets **its own repository**: it is the por
 | React | [react.dev/learn](https://react.dev/learn) (do the Challenges); Full Stack Open parts 1, 2, 5, 7 | React TypeScript Cheatsheet |
 | Node backend | Full Stack Open parts 3, 4, 13 | Node docs |
 | Next.js | [nextjs.org/learn](https://nextjs.org/learn) | Next docs |
+| AI apps | Provider docs (Anthropic / OpenAI): messages, structured output, tool use; MCP docs | Vercel AI SDK docs, zod |
 | Ship | Full Stack Open parts 11 (CI/CD), 12 (containers) | Playwright docs |
 
 When a chapter has outdated parts (e.g. `var`-era patterns, `XMLHttpRequest`), say which to skip.
 
 ## The concept loop
 
+Goal: understand the concept fast and move on. One concept ≈ one session (30–45 min).
 Each concept task (`templates/concept.md`) follows:
 
-1. **Read** the linked chapter (only the listed sections).
-2. **Write** `examples.js` / `.ts` with the material **closed**. Comments explain *why*, not syntax.
-3. **Exercise** without the material open: the "Done when" check.
-4. **Predict**: a "what does this print?" snippet, answered before running.
-5. **Close**: In my own words, flashcards, journal, commit (see root `AGENTS.md`).
+1. **Summary**: you write `summary.md` in the concept folder from the linked chapters: the
+   essentials, short examples, the traps. Skip what the task marks as skippable. The learner reads it.
+2. **Quiz**: 4–6 questions, **one at a time**, mostly "what does this print, and why?" with concrete
+   snippets (run them first). Wait for each answer, correct it, re-ask in another form if shaky.
+   Cover every item in the task's "Must understand" list.
+3. **Spec**: once the quiz is solid, you write `<name>.spec.js` (`node:test` + `node:assert/strict`),
+   one test per idea from the quiz, including the "Done when" exercise. No explanatory comments.
+4. **Learner comments**: the learner adds a `// why:` comment on each test in their own words.
+   You check the comments: a wrong or vague one means the idea goes back to step 2.
+5. **Close**: journal entry, commit, tick the roadmap (see root `AGENTS.md`). "In my own words" is
+   optional; the `// why:` comments replace it.
 
-Every 5–8 concepts there is a **mini-project** (`templates/project.md`) that combines them, built
-from scratch with no tutorial open. Mini-projects are where "I can't build from zero" gets fixed;
+Every 4–6 concepts there is a **mini-project** (`templates/project.md`) that combines them, built
+from scratch with no tutorial open. **The learner writes all of it**; you pair: point back to the
+concept, ask questions, review. Mini-projects are where "I can't build from zero" gets fixed;
 do not skip them.
 
 ## Creating tasks
 
 Create concept and project files **when the learner reaches them**, using the templates.
 
-- Link the exact chapter(s) and say what to skip. Estimate reading time.
-- "Write" says **what** the examples must demonstrate, never the code.
-- "Done when" is something they can run: an exercise that passes, output that matches.
-- "Predict" snippets must be **verified by running them** before they go in the file; put the answer
-  inside `<details>`.
-- Target 30–60 minutes per concept. Split anything bigger.
+- Link the exact chapter(s) and say what to skip. Write `summary.md` at the same time.
+- "Must understand" lists the ideas the quiz and the spec must cover (3–6 items).
+- "Done when" is something runnable that ends up in the spec: a small function that passes its tests.
+- Every snippet you show (quiz, summary) must be **verified by running it** first.
+- Target 30–45 minutes per concept. Split anything bigger.
 
 ## Running code: Docker from day one
 

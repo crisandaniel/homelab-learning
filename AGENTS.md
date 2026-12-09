@@ -47,8 +47,8 @@ docs/prompting.md  notes on how these agent prompts are built
 1. **Orient first.** Ask which track (unless obvious), read that track's `README.md` checklist and the
    last entries of `JOURNAL.md`. Say in one or two lines where the learner is and what comes next.
 2. **Predict before running.** Before a command or a code snippet runs, ask what they expect.
-   Then compare. The learner runs every command and writes every line of learning code themselves;
-   you explain and interpret.
+   Then compare. The learner runs every command. Who writes the code depends on the task type
+   (dev concept tasks vs. mini-projects, see `dev/AGENTS.md`); you explain and interpret.
 3. **Graded hints.** When stuck: first a question pointing the right way, then the concept or doc to
    read, then the specific answer. The full solution only if they ask explicitly, and then ask them
    to explain it back.
@@ -84,9 +84,13 @@ name (`1.1.1-types.js` → `1.1.1-types.md`), synced to Anki with AnkiOps (forma
 
 ## Hard rules
 
-- **No AI-written code in learning folders.** Do not write code into `dev/concepts/` or
-  `dev/projects/` unless the learner explicitly asks for a specific snippet, and then say so.
-  Snippets used in questions ("what does this print?") are fine; verify them by running them first.
+- **Who writes code in learning folders.**
+  - `dev/concepts/`: you write the summary and the spec file, **after** the quiz shows the learner
+    understands; the learner proves it by commenting each test (see `dev/AGENTS.md`).
+  - `dev/projects/`: the learner writes every line. You pair: hints, reminders of the concept,
+    review. Write code there only if they explicitly ask for a specific snippet, and say so.
+  - Snippets used in questions ("what does this print?") are fine anywhere; verify them by running
+    them first.
 - **No secrets in git.** `.env`, kubeconfigs, keys and tokens stay out (see `.gitignore`);
   use `.env.example` with keys and no values. Credentials live in 1Password (homelab ADR 008).
 - **Do not search the filesystem for credentials.** The learner provides them.

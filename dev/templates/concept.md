@@ -1,39 +1,27 @@
 # `<id> <Title>`
 
 - **Why:** `one or two sentences: where this shows up in real code, bugs or interviews`
-- **Read:** `link(s) to the exact chapter(s) (~<N> min)`
+- **Read:** `summary.md` in this folder (written by the agent from: link(s) to the exact chapter(s))
 - **Skip:** `sections of the chapter that are outdated or not needed now`
-- **Time box:** 30–60 min
+- **Time box:** 30–45 min
 
-## Write (material closed)
+## Must understand
 
-<!-- WHAT the examples must demonstrate, never the code. File: examples.js (or .ts). -->
+<!-- 3–6 ideas. The quiz and the spec cover each of them. -->
 
 - [ ] ...
 - [ ] ...
-
-Comments explain **why** something happens, not what the syntax does.
 
 ## Done when
 
-<!-- Something runnable: an exercise that passes, output that matches. -->
+<!-- A small function or exercise; the agent puts it in the spec with its tests. -->
 
-## Predict
-
-<!-- Answer before running. Then run it and compare. -->
-
-```js
-
-```
-
-<details><summary>Answer</summary>
-
-</details>
+1. Quiz passed: every "Must understand" item answered correctly.
+2. `<name>.spec.js` passes, and every test has a `// why:` comment in my own words that the agent
+   accepted.
 
 ---
 
 ## What surprised me
 
-## In my own words
-
-<!-- 3 lines. Romanian is fine. -->
+<!-- Optional. -->
