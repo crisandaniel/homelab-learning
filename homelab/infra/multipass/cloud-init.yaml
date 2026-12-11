@@ -1,0 +1,18 @@
+#cloud-config
+# Base setup for every lab VM: my user with the Mac mini's VM key, and the NFS client.
+# Use: multipass launch --name <name> --cloud-init infra/multipass/cloud-init.yaml
+
+users:
+  - default                      # keep the image's `ubuntu` user, so `multipass shell` still works
+  - name: fuzly
+    groups: [sudo]
+    shell: /bin/bash
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+    ssh_authorized_keys:
+      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBcgHHqNBjVjLjlVl5m7WS8V+QNGn5FbKqaNUubm6tDb fuzly->vms
+
+ssh_pwauth: false                # keys only
+
+package_update: true
+packages:
+  - nfs-common                   # NFS client, to mount the NAS backups share
