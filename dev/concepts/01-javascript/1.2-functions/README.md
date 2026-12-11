@@ -48,5 +48,3 @@ ReferenceError   `const c` exists but is in the "temporal dead zone" until its l
 ---
 
 ## What surprised me
-
-## In my own words

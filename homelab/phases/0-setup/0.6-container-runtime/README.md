@@ -44,5 +44,3 @@ Start-at-login is in the runtime's settings. Try
 ## What actually happened
 
 ## What broke and why
-
-## In my own words

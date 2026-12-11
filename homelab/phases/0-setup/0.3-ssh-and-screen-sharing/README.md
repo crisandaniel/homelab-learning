@@ -47,5 +47,3 @@ cleaner than editing the main config.
 ## What actually happened
 
 ## What broke and why
-
-## In my own words

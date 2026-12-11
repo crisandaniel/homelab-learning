@@ -54,5 +54,3 @@ object    a bug from the first version of JS, kept for compatibility
 ---
 
 ## What surprised me
-
-## In my own words

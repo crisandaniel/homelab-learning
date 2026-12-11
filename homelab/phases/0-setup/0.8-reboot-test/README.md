@@ -44,5 +44,3 @@ Check the VM tool's documentation on whether instances restart after the host re
 ## What actually happened
 
 ## What broke and why
-
-## In my own words

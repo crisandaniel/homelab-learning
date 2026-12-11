@@ -8,11 +8,11 @@ things that start at boot vs. at login
 **Time box:** 30–45 min
 
 ## Requirements
-- [ ] The Mac mini never sleeps on its own (the display may sleep)
-- [ ] It starts by itself after a power failure
-- [ ] It has a short, clear hostname (e.g. `mini`)
-- [ ] I have decided on **FileVault** and **auto-login**, and written down the trade-off below
-- [ ] I have decided how macOS updates are handled (automatic install or manual)
+- [x] The Mac mini never sleeps on its own (the display may sleep)
+- [x] It starts by itself after a power failure
+- [x] It has a short, clear hostname (e.g. `mini`)
+- [x] I have decided on **FileVault** and **auto-login**, and written down the trade-off below
+- [x] I have decided how macOS updates are handled (automatic install or manual)
 
 ## Done when
 `pmset -g` shows that system sleep is disabled and that the machine restarts automatically after a
@@ -43,11 +43,25 @@ Hostname: System Settings → General → Sharing → Local hostname, or `scutil
 ---
 
 ## My prediction (before)
+`autorestart` is off by default; `sleep` is on (to save power).
 
 ## What actually happened
+- `pmset -g`: `autorestart 0`, `sleep 1` = sleep after 1 minute idle, not an on/off flag. It only
+  stayed awake because of the open SSH session (`ttyskeepawake 1`, "sleep prevented by powerd").
+- Fixed with `sudo pmset -a sleep 0 disksleep 0 autorestart 1` (`-a` = all power sources).
+- Hostname: `ComputerName`, `LocalHostName` and `HostName` set to `fuzly` with `scutil --set`;
+  reachable as `fuzly.local`.
 
 ## What broke and why
+- Screen Sharing over Tailscale was very slow: the Mac mini was on Wi-Fi as well as Ethernet
+  (73 ms ping on the LAN). After turning Wi-Fi off: fast, ~920/815 Mbps speed test.
+- The Ethernet port is 10 GbE but links at 1 Gb (`ifconfig en0 | grep media`): the router port is
+  1 Gb. Fine for now (internet is 1 Gbps); 10 Gb only matters for the NAS later.
 
 ## My FileVault / auto-login decision and why
-
-## In my own words
+- **FileVault off, auto-login on.** This machine must come back on its own after a power cut or a
+  restart. With FileVault on, nothing starts (Tailscale, SSH, VMs) until someone types the password
+  at the boot screen. The Tailscale app also needs a logged-in user, hence auto-login.
+- Trade-off: the disk is not encrypted at rest. Acceptable for a server that stays at home.
+- **macOS updates: fully automatic.** Low effort; if an update restarts the machine, autorestart +
+  auto-login bring it back.

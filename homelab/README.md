@@ -13,8 +13,8 @@ plus [`AGENTS.md`](AGENTS.md) in this folder.
 1. Pick the next unchecked task below. If its file does not exist yet, ask the agent to create it.
 2. **Predict** what a command will do before running it.
 3. Stuck for more than 20 minutes: open the next hint, or ask, saying first what I tried.
-4. Done: fill "In my own words", add flashcards to the sub-task's notebook `.md` and sync them (see root `README.md`), write a `[homelab]` entry in
-   `../JOURNAL.md`, tick the box, commit with the `homelab` prefix.
+4. Done: write a short `[homelab]` entry in `../JOURNAL.md`, tick the box, commit with the
+   `homelab` prefix.
 5. End of phase: tag it (`git tag homelab-phase-0-done`) and ask for a **quiz**.
 
 ## The lab
@@ -35,10 +35,10 @@ vote (Python) → Redis (queue) → worker (.NET) → Postgres → result (Node)
 ### Phase 0: Setup → [`phases/0-setup`](phases/0-setup/)
 The lab survives a reboot and I can reach it from outside the home.
 
-- [ ] 0.1 Mac mini as a headless server
-- [ ] 0.2 Network: fixed addresses for the Mac mini and the NAS
+- [x] 0.1 Mac mini as a headless server
+- [ ] 0.2 Network: fixed addresses for the Mac mini and the NAS (skipped for now: `fuzly.local` + Tailscale are enough)
 - [ ] 0.3 SSH with keys and Screen Sharing on the LAN
-- [ ] 0.4 Remote access from outside the home
+- [x] 0.4 Remote access from outside the home
 - [ ] 0.5 NFS shares on the Synology
 - [ ] 0.6 Container runtime on macOS
 - [ ] 0.7 VM tool: first throwaway VM with cloud-init

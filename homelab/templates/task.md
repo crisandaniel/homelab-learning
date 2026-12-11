@@ -35,6 +35,3 @@
 ## What actually happened
 
 ## What broke and why
-
-## In my own words
-<!-- 3 lines. Romanian is fine here: it forces real understanding instead of repeating jargon. -->

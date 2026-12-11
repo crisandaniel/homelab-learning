@@ -50,5 +50,3 @@ Public keys are fine in git; private keys never.
 ## What actually happened
 
 ## What broke and why
-
-## In my own words

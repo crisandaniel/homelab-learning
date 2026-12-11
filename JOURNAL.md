@@ -9,6 +9,18 @@ Both tracks, newest entry on top. Short is fine: date, track, task, what happene
 - Next:
 -->
 
+## 2026-12-11 · [homelab] 0.4 remote access
+- Did: Tailscale on the Mac mini, SSH + Screen Sharing over the tailnet; ADR 006 consequences.
+- Key expiry disabled for the mini. Open: DSM from outside not checked.
+- Skipped 0.2 (fixed IPs) for now: `fuzly.local` and Tailscale names are enough. 0.3 half done:
+  key login works, password login still on.
+
+## 2026-12-11 · [homelab] 0.1 headless server
+- Did: Mac mini set up as a server: no sleep, autorestart, hostname `fuzly`, FileVault off +
+  auto-login, automatic updates, Tailscale, Screen Sharing; on Ethernet, Wi-Fi off.
+- Stuck on: slow Screen Sharing, caused by Wi-Fi.
+- Next: 0.2 fixed addresses (DHCP reservation). External 2 TB SSD `HomeLabSSD` attached.
+
 ## 2026-11-19 · [dev] 1.3 objects
 - need to change approach and fasten the process
 - TBD: 

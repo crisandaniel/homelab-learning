@@ -58,8 +58,7 @@ Each concept task (`templates/concept.md`) follows:
    one test per idea from the quiz, including the "Done when" exercise. No explanatory comments.
 4. **Learner comments**: the learner adds a `// why:` comment on each test in their own words.
    You check the comments: a wrong or vague one means the idea goes back to step 2.
-5. **Close**: journal entry, commit, tick the roadmap (see root `AGENTS.md`). "In my own words" is
-   optional; the `// why:` comments replace it.
+5. **Close**: journal entry, commit, tick the roadmap (see root `AGENTS.md`).
 
 Every 4–6 concepts there is a **mini-project** (`templates/project.md`) that combines them, built
 from scratch with no tutorial open. **The learner writes all of it**; you pair: point back to the

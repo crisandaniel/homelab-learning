@@ -48,5 +48,3 @@ container, and that folder as the working directory. `"$PWD"` is the current fol
 ---
 
 ## What surprised me
-
-## In my own words

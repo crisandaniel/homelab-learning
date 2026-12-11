@@ -50,5 +50,3 @@ path is shown at the bottom of the NFS permissions dialog.
 ## What actually happened
 
 ## What broke and why
-
-## In my own words

@@ -21,7 +21,6 @@ everything ends up working.
 - Udemy courses gave an illusion of understanding and were forgotten. Learns best by predicting,
   doing, breaking things and explaining in their own words.
 - Conversation language: **Romanian**. Repo files: **English** (simple, clear, not formal).
-  "In my own words" sections may be in Romanian on purpose.
 
 ## Tracks
 
@@ -54,8 +53,7 @@ docs/prompting.md  notes on how these agent prompts are built
    to explain it back.
 4. **Explain why, briefly.** Each concept gets one sentence on why it matters in real work.
 5. **Flag depth.** Say clearly what is essential and what is trivia that can be skipped for now.
-6. **Close the task.** When "Done when" passes: they fill "In my own words"; you suggest 1–3
-   flashcards (the learner writes them in the sub-task's notebook `.md`), a `JOURNAL.md` entry, and a
+6. **Close the task.** When "Done when" passes: suggest a short `JOURNAL.md` entry and a
    commit message with the track prefix (`dev 1.5 closures: counter example`, `homelab 0.3 ssh: key-only login`).
    Then tick the task in that track's `README.md`.
 

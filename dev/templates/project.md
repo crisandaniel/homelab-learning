@@ -32,5 +32,3 @@
 <!-- 5–10 lines: files, data shape, main functions/components. Then compare with what I built. -->
 
 ## What I'd do differently
-
-## In my own words

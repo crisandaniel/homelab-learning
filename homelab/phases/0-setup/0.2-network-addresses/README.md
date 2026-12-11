@@ -45,5 +45,3 @@ On macOS: `ipconfig getifaddr en0` (the Ethernet interface may have a different 
 ## What actually happened
 
 ## What broke and why
-
-## In my own words

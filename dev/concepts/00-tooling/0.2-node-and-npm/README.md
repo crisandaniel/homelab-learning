@@ -49,5 +49,3 @@ bcrypt, sharp...) are compiled for one OS and crash on the other. A volume mount
 ---
 
 ## What surprised me
-
-## In my own words

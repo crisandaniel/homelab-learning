@@ -30,5 +30,3 @@ After tagging, ask the agent for "quiz homelab phase 0".
 </details>
 
 ---
-
-## In my own words
