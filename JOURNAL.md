@@ -9,6 +9,9 @@ Both tracks, newest entry on top. Short is fine: date, track, task, what happene
 - Next:
 -->
 
+## 2026-12-11 · [homelab] 0.2 fixed addresses
+- Did: DHCP reservations in the router: mini `192.168.1.32`, NAS `192.168.1.209`; `homelab/infra/network.md`.
+
 ## 2026-12-11 · [homelab] 0.6 container runtime
 - Did: OrbStack on the Mac mini (Docker only, starts at login), `hello-world` works, ADR 001 accepted.
 - Learned: Docker on a Mac = Linux VM (`linux/aarch64`); the Mac only runs the client.
@@ -16,8 +19,7 @@ Both tracks, newest entry on top. Short is fine: date, track, task, what happene
 ## 2026-12-11 · [homelab] 0.4 remote access
 - Did: Tailscale on the Mac mini, SSH + Screen Sharing over the tailnet; ADR 006 consequences.
 - Key expiry disabled for the mini. Open: DSM from outside not checked.
-- Skipped 0.2 (fixed IPs) for now: `fuzly.local` and Tailscale names are enough. 0.3 half done:
-  key login works, password login still on.
+- 0.3 half done: key login works, password login still on.
 
 ## 2026-12-11 · [homelab] 0.1 headless server
 - Did: Mac mini set up as a server: no sleep, autorestart, hostname `fuzly`, FileVault off +

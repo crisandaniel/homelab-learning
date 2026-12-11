@@ -7,10 +7,10 @@ after a router restart, half the lab breaks in confusing ways.
 **Time box:** 30–45 min
 
 ## Requirements
-- [ ] The Mac mini is on **wired** Ethernet, not Wi-Fi
-- [ ] The Mac mini and the NAS always get the same IP (decide: reservation in the router or static)
-- [ ] I can write down, without looking: my subnet, gateway, DNS server, the mini's IP, the NAS's IP
-- [ ] The values are recorded in `infra/network.md` (IPs are fine in git; passwords are not)
+- [x] The Mac mini is on **wired** Ethernet, not Wi-Fi
+- [x] The Mac mini and the NAS always get the same IP (decide: reservation in the router or static)
+- [x] I can write down, without looking: my subnet, gateway, DNS server, the mini's IP, the NAS's IP
+- [x] The values are recorded in `infra/network.md` (IPs are fine in git; passwords are not)
 
 ## Done when
 After renewing the DHCP lease (or restarting the router), both devices have the same IPs as before,
@@ -43,5 +43,9 @@ On macOS: `ipconfig getifaddr en0` (the Ethernet interface may have a different 
 ## My prediction (before)
 
 ## What actually happened
+- DHCP reservations in the router (all addresses stay in one place): Mac mini `192.168.1.32`,
+  NAS `192.168.1.209`. Values in [`infra/network.md`](../../../infra/network.md).
+- Renewed the lease on the mini with `sudo ipconfig set en0 DHCP`; it got `.32`, and
+  `ping 192.168.1.209` answers.
 
 ## What broke and why
