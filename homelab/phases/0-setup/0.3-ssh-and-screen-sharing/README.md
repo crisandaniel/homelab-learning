@@ -8,11 +8,11 @@ password vs. key authentication
 **Time box:** 45–60 min
 
 ## Requirements
-- [ ] Remote Login (SSH) and Screen Sharing are enabled on the Mac mini, only for my user
-- [ ] My laptop logs in with a key, using a short alias (`ssh mini`)
-- [ ] **Password** login over SSH is disabled
-- [ ] I did not lock myself out (keep one working session open while changing the SSH config)
-- [ ] Screen Sharing works from the laptop on the LAN
+- [x] Remote Login (SSH) and Screen Sharing are enabled on the Mac mini, only for my user
+- [x] My laptop logs in with a key, using a short alias (`ssh fuzly`)
+- [ ] **Password** login over SSH is disabled (decided: keep it, see below)
+- [x] I did not lock myself out (keep one working session open while changing the SSH config)
+- [x] Screen Sharing works from the laptop on the LAN
 
 ## Done when
 `ssh mini` logs in without a password, and
@@ -45,5 +45,26 @@ cleaner than editing the main config.
 ## My prediction (before)
 
 ## What actually happened
+- Key pair on the laptop: `ssh-keygen -t ed25519 -f ~/.ssh/id_homelab -C "laptop->homelab"` (no
+  passphrase). Public half copied with `ssh-copy-id -i ~/.ssh/id_homelab.pub fuzly@fuzly.local`, which
+  appends it to `~/.ssh/authorized_keys` on the mini.
+- `~/.ssh/config` on the laptop:
+  ```
+  Host fuzly
+      HostName fuzly.local
+      User fuzly
+      IdentityFile ~/.ssh/id_homelab
+      IdentitiesOnly yes
+  ```
+- Screen Sharing works over the LAN (`vnc://fuzly.local`) and Tailscale.
+- **Decision: password login over SSH stays on.** Access is only from the LAN and the tailnet, and a
+  password is a fallback from a device without my key. To turn it off later:
+  `PasswordAuthentication no` + `KbdInteractiveAuthentication no` in
+  `/etc/ssh/sshd_config.d/010-no-password.conf` (before macOS's `100-macos.conf`: sshd keeps the first
+  value), then restart Remote Login.
 
 ## What broke and why
+- Ran `ssh -i ~/.ssh/id_homelab fuzly@fuzly.local` on the mini itself: `fuzly.local` resolved to `::1`
+  (itself) and the key was not there. Key commands run on the laptop.
+- `ssh fuzly@fuzly.local` still asked for a password: without `-i` or an `IdentityFile`, ssh only tries
+  the default key names. Fixed with the `Host fuzly` block.

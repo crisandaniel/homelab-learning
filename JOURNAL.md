@@ -9,9 +9,13 @@ Both tracks, newest entry on top. Short is fine: date, track, task, what happene
 - Next:
 -->
 
+## 2026-12-11 · [homelab] 0.3 SSH keys
+- Did: key login from the laptop (`ssh fuzly`), Screen Sharing on LAN + Tailscale.
+- Decided: keep SSH password login on (LAN/tailnet only; fallback without the key).
+
 ## 2026-12-11 · [homelab] 0.9 phase 0 done
 - Did: ADRs 001, 002, 004, 005, 006 accepted; 003 and 007 stay Proposed until Phase 4.
-- Left from Phase 0: 0.3 password login off; NFS automount + backup job.
+- Left from Phase 0: NFS automount + backup job.
 
 ## 2026-12-11 · [homelab] 0.8 reboot test
 - Did: reboot; Tailscale, SSH, OrbStack (after a one-time Gatekeeper prompt), Multipass VM and

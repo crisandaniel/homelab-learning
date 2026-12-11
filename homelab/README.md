@@ -37,7 +37,7 @@ The lab survives a reboot and I can reach it from outside the home.
 
 - [x] 0.1 Mac mini as a headless server
 - [x] 0.2 Network: fixed addresses for the Mac mini and the NAS
-- [ ] 0.3 SSH with keys and Screen Sharing on the LAN
+- [x] 0.3 SSH with keys and Screen Sharing on the LAN (password login kept on purpose)
 - [x] 0.4 Remote access from outside the home
 - [x] 0.5 NFS share for backups on the Synology
 - [x] 0.6 Container runtime on macOS
