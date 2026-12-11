@@ -1,6 +1,6 @@
 # 004 Storage layout: local SSD vs. NAS
 
-**Status:** Proposed
+**Status:** Accepted
 **Date:** 2026-10-06
 **Decided in task:** 0.5
 
@@ -36,4 +36,19 @@ APFS, and check it is mounted after a reboot before VMs start.
 
 ## Decision
 
+**Everything local, backups on the NAS** (2026-12-11). A 2 TB external SSD (`HomeLabSSD`, APFS) is
+now attached to the Mac mini, which is enough for the lab.
+
+| Data | Where |
+|---|---|
+| Containers, VM disks, databases, app data | Mac mini: internal SSD + `HomeLabSSD` |
+| Backups of everything above | NAS, `backups` share over NFS, written by scheduled jobs |
+| Home Assistant | NAS (its own disks, ADR 009) |
+
 ## Consequences
+
+- Fast and simple: no database on network storage.
+- Backups are the only copy outside the Mac mini, so they must run on a schedule and be tested
+  (a restore at least once).
+- `HomeLabSSD` must be mounted after a reboot before VMs and containers start (check in 0.8).
+- Phase 4 still mounts an NFS share in Kubernetes once, on purpose, as an exercise.

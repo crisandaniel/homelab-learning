@@ -1,6 +1,6 @@
 # 005 NAS protocol for containers and VMs
 
-**Status:** Proposed
+**Status:** Accepted
 **Date:** 2026-10-06
 **Decided in task:** 0.5
 
@@ -25,4 +25,16 @@ mounts the share.
 
 ## Decision
 
+NFS for the Mac mini (backups) and later for Kubernetes, restricted by IP. SMB stays for Finder.
+
+Share `fuzly-backups` (`/volume1/fuzly-backups`): NFS permission for `192.168.1.32` only, read/write,
+squash **"Map all users to admin"**, non-privileged ports allowed (macOS needs them).
+
 ## Consequences
+
+- macOS mounts with `vers=3` (its client does not do NFSv4.1).
+- With "No mapping", the mini's UID 501 does not exist on the NAS (DSM users start at 1026), so it
+  gets `Permission denied`. Mapping everything to admin fixes that: files written from the mini are
+  owned by `admin` (UID 1024) on the NAS.
+- No real authentication with `sec=sys`: the IP restriction is the only protection.
+- Kubernetes (Phase 4) will need its own squash choice, because containers run as other UIDs.

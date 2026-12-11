@@ -1,7 +1,7 @@
 # 0.5 NFS shares on the Synology
 
-**Why:** Containers and VMs are disposable; the data they need often is not. Shared storage that
-outlives them is the base for backups and, later, Kubernetes volumes.
+**Why:** Everything runs on the Mac mini's SSDs (ADR 004). The NAS holds the only copy outside the
+Mac mini: the backups. Later, the same NFS setup is used once for Kubernetes volumes.
 **Concepts:** NFS exports, NFS permissions by IP, UID/GID mapping, squash (root squash, all squash),
 privileged vs. non-privileged ports
 **Prerequisites:** 0.2, read [ADR 004](../../../docs/decisions/004-storage-layout.md) and
@@ -9,12 +9,12 @@ privileged vs. non-privileged ports
 **Time box:** 45–60 min
 
 ## Requirements
-- [ ] ADR 004 and ADR 005 decided
-- [ ] NFS is enabled on the Synology
-- [ ] Shares exist for the uses decided in ADR 004 (e.g. `k8s`, `backups`, `media`)
-- [ ] NFS access is limited to the lab's IP addresses, not the whole network
-- [ ] A share mounts on the Mac mini and is writable
-- [ ] I can explain which user owns a file created over NFS, and why
+- [x] ADR 004 and ADR 005 decided
+- [x] NFS is enabled on the Synology
+- [x] A `backups` shared folder exists (the only NAS share ADR 004 needs)
+- [x] NFS access is limited to the Mac mini's IP (`192.168.1.32`), not the whole network
+- [x] A share mounts on the Mac mini and is writable
+- [x] I can explain which user owns a file created over NFS, and why
 
 ## Done when
 A file created over NFS from the Mac mini shows up in DSM File Station, and I wrote down which owner
@@ -48,5 +48,16 @@ path is shown at the bottom of the NFS permissions dialog.
 ## My prediction (before)
 
 ## What actually happened
+- Share `fuzly-backups`, mounted on the mini (test only, gone after a reboot):
+  `sudo mount -t nfs -o vers=3 192.168.1.209:/volume1/fuzly-backups ~/nfs-backups`
+- A file created from the mini shows up in File Station with owner **admin**. `ls -ln` on the mini
+  shows UID `1024` (admin on Synology) and group `_lpoperator`: the NAS sends GID 100 (`users` on
+  Synology) and macOS prints its own name for GID 100. Numbers come from the NAS, names from the
+  machine running `ls`.
 
 ## What broke and why
+- `vers=4.1` → `RPC prog. not avail`: the macOS NFS client does not do 4.1. `vers=3` works.
+- `Permission denied` with squash "No mapping": NFS sends only the UID (501), which is nobody on
+  the NAS. Fixed with "Map all users to admin".
+- Repeated `mount` commands stacked 4 mounts on the same folder (`mount | grep nfs`); `umount` once
+  per mount.

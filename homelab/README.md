@@ -39,7 +39,7 @@ The lab survives a reboot and I can reach it from outside the home.
 - [x] 0.2 Network: fixed addresses for the Mac mini and the NAS
 - [ ] 0.3 SSH with keys and Screen Sharing on the LAN
 - [x] 0.4 Remote access from outside the home
-- [ ] 0.5 NFS shares on the Synology
+- [x] 0.5 NFS share for backups on the Synology
 - [x] 0.6 Container runtime on macOS
 - [ ] 0.7 VM tool: first throwaway VM with cloud-init
 - [ ] 0.8 Reboot test: everything comes back by itself
@@ -70,7 +70,7 @@ The lab survives a reboot and I can reach it from outside the home.
 - [ ] 3.1 The whole voting app in one `compose.yaml`
 - [ ] 3.2 Healthchecks and start order
 - [ ] 3.3 `.env`, profiles, override files
-- [ ] 3.4 First real home lab service, running permanently, data split local/NAS
+- [ ] 3.4 First real home lab service, running permanently, data local, backup on the NAS
 
 ### Phase 4: Kubernetes
 - [ ] 4.1 Architecture: control plane vs. node, drawn from memory
@@ -111,8 +111,8 @@ reach them.
 | [001](docs/decisions/001-container-runtime-macos.md) | Container runtime on macOS | Proposed |
 | [002](docs/decisions/002-vm-tool-for-k8s-nodes.md) | VM tool for Kubernetes nodes | Proposed |
 | [003](docs/decisions/003-kubernetes-distribution.md) | Kubernetes distribution | Proposed |
-| [004](docs/decisions/004-storage-layout.md) | Storage layout: local SSD vs. NAS | Proposed |
-| [005](docs/decisions/005-nas-protocol.md) | NAS protocol for containers and VMs | Proposed |
+| [004](docs/decisions/004-storage-layout.md) | Storage layout: local SSD vs. NAS | Accepted |
+| [005](docs/decisions/005-nas-protocol.md) | NAS protocol for containers and VMs | Accepted |
 | [006](docs/decisions/006-remote-access.md) | Remote access from outside the home | Proposed |
 | [007](docs/decisions/007-local-dns.md) | Hostnames and DNS in the lab | Proposed |
 | [008](docs/decisions/008-secrets-management.md) | Where lab credentials live | Accepted |
