@@ -9,6 +9,12 @@ Both tracks, newest entry on top. Short is fine: date, track, task, what happene
 - Next:
 -->
 
+## 2026-12-11 · [homelab] 0.7 first VM
+- Did: Multipass VM with cloud-init (user, `id_vms` key from the mini, nfs-common); delete +
+  recreate works. ADR 002 accepted. Multipass + OrbStack added to dotfiles (tag `server`).
+- Moved: NFS mount from a VM → 4.10.
+- Next: 0.8 reboot test.
+
 ## 2026-12-11 · [homelab] 0.5 NFS backups share
 - Did: storage decision (ADR 004): everything on the mini's SSDs, NAS only for backups. NFS share
   `fuzly-backups` mounted on the mini; ADR 005 accepted.

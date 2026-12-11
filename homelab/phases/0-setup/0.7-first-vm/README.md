@@ -8,13 +8,13 @@ VM networking (NAT vs. bridged)
 **Time box:** 45–60 min
 
 ## Requirements
-- [ ] ADR 002 decided
-- [ ] A cloud-init file in `infra/` creates a user with my **public** SSH key and installs the NFS client
-- [ ] One command creates the VM from that file
-- [ ] I SSH into the VM with my key
-- [ ] The NFS share from 0.5 mounts inside the VM (the NAS allows the VM's IP, or I understand why not)
-- [ ] I can say which IP the VM has and whether other devices on the LAN can reach it
-- [ ] The VM is deleted and recreated, and it comes back identical
+- [x] ADR 002 decided
+- [x] A cloud-init file in `infra/` creates a user with my **public** SSH key and installs the NFS client
+- [x] One command creates the VM from that file
+- [x] I SSH into the VM with my key
+- [ ] The NFS share from 0.5 mounts inside the VM (moved to 4.10, where the nodes need it)
+- [x] I can say which IP the VM has and whether other devices on the LAN can reach it
+- [x] The VM is deleted and recreated, and it comes back identical
 
 ## Done when
 Delete + recreate takes one command each, and in the new VM `df -h` shows the NFS share
@@ -46,7 +46,22 @@ Public keys are fine in git; private keys never.
 ---
 
 ## My prediction (before)
+- The VM gets an IP on a private network made by the Mac, not on the home LAN.
+- When the VM talks to the NAS, the NAS sees the mini's IP: the mini is its gateway (NAT).
 
 ## What actually happened
+- `multipass launch --name test`: Ubuntu 26.04, IP `192.168.252.x`, a NAT network on the mini.
+- `uname -a`: the mini is `Darwin`; the VM and an OrbStack container are both Linux `aarch64`, but with
+  different kernels. The VM has its own; containers share OrbStack's.
+- Key `~/.ssh/id_vms` made on the mini (VMs are only reachable from there), public key in
+  [`infra/multipass/cloud-init.yaml`](../../../infra/multipass/cloud-init.yaml).
+- Recreate:
+  `multipass delete --purge test`, then
+  `multipass launch --name test --cloud-init .../infra/multipass/cloud-init.yaml`, then
+  `ssh -i ~/.ssh/id_vms fuzly@$(multipass info test | awk '/IPv4/{print $2}')` logs in with no password.
 
 ## What broke and why
+- Ran `sudo mkdir /mnt/...` on the mini instead of the VM: macOS asks for a password and its system
+  volume is read-only. Check `hostname` first.
+- The IP lookup with `multipass info --format csv | cut -d, -f3` picked the zone column; `awk '/IPv4/'`
+  on the plain output is safer.

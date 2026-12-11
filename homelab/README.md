@@ -41,7 +41,7 @@ The lab survives a reboot and I can reach it from outside the home.
 - [x] 0.4 Remote access from outside the home
 - [x] 0.5 NFS share for backups on the Synology
 - [x] 0.6 Container runtime on macOS
-- [ ] 0.7 VM tool: first throwaway VM with cloud-init
+- [x] 0.7 VM tool: first throwaway VM with cloud-init
 - [ ] 0.8 Reboot test: everything comes back by itself
 - [ ] 0.9 Review the setup ADRs and mark them Accepted
 
@@ -82,7 +82,7 @@ The lab survives a reboot and I can reach it from outside the home.
 - [ ] 4.7 ConfigMaps and Secrets
 - [ ] 4.8 Probes: liveness, readiness, startup (including the worker, which has no HTTP)
 - [ ] 4.9 Requests, limits, QoS; provoke Pending and OOMKilled
-- [ ] 4.10 Storage: local vs. NFS StorageClasses
+- [ ] 4.10 Storage: local vs. NFS StorageClasses (first: mount the NAS share from a node VM, moved from 0.7)
 - [ ] 4.11 StatefulSet for Postgres
 - [ ] 4.12 Namespaces; `crictl` on a node (the containerd/CRI mental model)
 - [ ] 4.13 Chaos: stop a node, watch the pods move
@@ -108,12 +108,12 @@ reach them.
 
 | ADR | Topic | Status |
 |---|---|---|
-| [001](docs/decisions/001-container-runtime-macos.md) | Container runtime on macOS | Proposed |
-| [002](docs/decisions/002-vm-tool-for-k8s-nodes.md) | VM tool for Kubernetes nodes | Proposed |
+| [001](docs/decisions/001-container-runtime-macos.md) | Container runtime on macOS | Accepted |
+| [002](docs/decisions/002-vm-tool-for-k8s-nodes.md) | VM tool for Kubernetes nodes | Accepted |
 | [003](docs/decisions/003-kubernetes-distribution.md) | Kubernetes distribution | Proposed |
 | [004](docs/decisions/004-storage-layout.md) | Storage layout: local SSD vs. NAS | Accepted |
 | [005](docs/decisions/005-nas-protocol.md) | NAS protocol for containers and VMs | Accepted |
-| [006](docs/decisions/006-remote-access.md) | Remote access from outside the home | Proposed |
+| [006](docs/decisions/006-remote-access.md) | Remote access from outside the home | Accepted |
 | [007](docs/decisions/007-local-dns.md) | Hostnames and DNS in the lab | Proposed |
 | [008](docs/decisions/008-secrets-management.md) | Where lab credentials live | Accepted |
 

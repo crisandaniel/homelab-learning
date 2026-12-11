@@ -1,6 +1,6 @@
 # 002 VM tool for Kubernetes nodes
 
-**Status:** Proposed
+**Status:** Accepted
 **Date:** 2026-10-06
 **Decided in task:** 0.7
 
@@ -27,4 +27,15 @@ networking behave on this Mac?
 
 ## Decision
 
+Multipass (`brew install --cask multipass`; a `.pkg`, so the first install is by hand, not through
+Ansible). VMs are configured by `homelab/infra/multipass/cloud-init.yaml`.
+
 ## Consequences
+
+- Each VM has its own Linux kernel, unlike containers, which share OrbStack's kernel.
+- VMs are on a private NAT network on the Mac mini (`192.168.252.x`): reachable from the mini only,
+  not from the LAN. The NAS sees their traffic as coming from the mini (`192.168.1.32`).
+- SSH to the VMs uses a separate key that lives on the mini (`~/.ssh/id_vms`), not on the laptop.
+- VM disks are on the internal SSD for now (`/var/root/Library/Application Support/multipassd`).
+  Moving them to `HomeLabSSD` (`MULTIPASS_STORAGE`) waits until after the reboot test (0.8).
+- Still to check in 0.8: do running VMs start again after a reboot.
