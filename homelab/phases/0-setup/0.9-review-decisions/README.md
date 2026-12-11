@@ -7,10 +7,10 @@ what it costs, is what lets me (or a teammate) change it later without starting 
 **Time box:** 30 min
 
 ## Requirements
-- [ ] ADRs 001, 002, 004, 005 and 006 have Decision and Consequences filled in by me, status **Accepted**
-- [ ] Each Consequences section names at least one downside I accepted
-- [ ] ADR 003 and 007 stay **Proposed** (decided in Phase 4)
-- [ ] The decision table in the root `README.md` is updated
+- [x] ADRs 001, 002, 004, 005 and 006 have Decision and Consequences filled in by me, status **Accepted**
+- [x] Each Consequences section names at least one downside I accepted
+- [x] ADR 003 and 007 stay **Proposed** (decided in Phase 4)
+- [x] The decision table in the root `README.md` is updated
 - [ ] Phase 0 is tagged in git
 
 ## Done when
