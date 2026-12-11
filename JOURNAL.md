@@ -9,6 +9,12 @@ Both tracks, newest entry on top. Short is fine: date, track, task, what happene
 - Next:
 -->
 
+## 2026-12-11 · [homelab] 0.8 reboot test
+- Did: reboot; Tailscale, SSH, OrbStack (after a one-time Gatekeeper prompt), Multipass VM and
+  `HomeLabSSD` came back.
+- Learned: a hand `mount` of NFS is gone after reboot, and the folder silently becomes local.
+- Open: NFS automount (autofs) together with the backup job; check the OrbStack prompt next reboot.
+
 ## 2026-12-11 · [homelab] 0.7 first VM
 - Did: Multipass VM with cloud-init (user, `id_vms` key from the mini, nfs-common); delete +
   recreate works. ADR 002 accepted. Multipass + OrbStack added to dotfiles (tag `server`).

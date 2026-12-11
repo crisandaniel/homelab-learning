@@ -42,7 +42,7 @@ The lab survives a reboot and I can reach it from outside the home.
 - [x] 0.5 NFS share for backups on the Synology
 - [x] 0.6 Container runtime on macOS
 - [x] 0.7 VM tool: first throwaway VM with cloud-init
-- [ ] 0.8 Reboot test: everything comes back by itself
+- [x] 0.8 Reboot test: everything comes back by itself (NFS automount → with the backup job)
 - [ ] 0.9 Review the setup ADRs and mark them Accepted
 
 ### Phase 1: Linux, what containers stand on
