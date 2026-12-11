@@ -9,6 +9,10 @@ Both tracks, newest entry on top. Short is fine: date, track, task, what happene
 - Next:
 -->
 
+## 2026-12-11 · [homelab] 0.6 container runtime
+- Did: OrbStack on the Mac mini (Docker only, starts at login), `hello-world` works, ADR 001 accepted.
+- Learned: Docker on a Mac = Linux VM (`linux/aarch64`); the Mac only runs the client.
+
 ## 2026-12-11 · [homelab] 0.4 remote access
 - Did: Tailscale on the Mac mini, SSH + Screen Sharing over the tailnet; ADR 006 consequences.
 - Key expiry disabled for the mini. Open: DSM from outside not checked.

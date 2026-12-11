@@ -8,10 +8,10 @@ architecture).
 **Time box:** 30–45 min
 
 ## Requirements
-- [ ] ADR 001 decided
-- [ ] The runtime is installed and starts by itself when the Mac mini starts
-- [ ] `docker run hello-world` works
-- [ ] I can say which OS and CPU architecture the Docker daemon runs on, and why it is not macOS
+- [x] ADR 001 decided
+- [x] The runtime is installed and starts by itself when the Mac mini starts
+- [x] `docker run hello-world` works
+- [x] I can say which OS and CPU architecture the Docker daemon runs on, and why it is not macOS
 
 ## Done when
 `docker info --format '{{.OSType}}/{{.Architecture}}'` prints a Linux OS with an arm64 architecture,
@@ -40,7 +40,15 @@ Start-at-login is in the runtime's settings. Try
 ---
 
 ## My prediction (before)
+The M4 is ARM, so Docker runs on "unix arm".
 
 ## What actually happened
+- `docker info --format '{{.OSType}}/{{.Architecture}}'` → `linux/aarch64`. Linux, not macOS:
+  containers need Linux kernel features (namespaces, cgroups), so OrbStack runs a small Linux VM
+  and the daemon lives there. The `docker` command on the Mac is only the client.
+  `aarch64` is Linux's name for arm64.
+- `docker run --rm hello-world` pulled the `arm64v8` variant of the image.
 
 ## What broke and why
+- `docker: command not found` right after `brew install`: the CLI is added to the PATH only after
+  OrbStack is opened once, and in a new shell.

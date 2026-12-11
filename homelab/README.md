@@ -40,7 +40,7 @@ The lab survives a reboot and I can reach it from outside the home.
 - [ ] 0.3 SSH with keys and Screen Sharing on the LAN
 - [x] 0.4 Remote access from outside the home
 - [ ] 0.5 NFS shares on the Synology
-- [ ] 0.6 Container runtime on macOS
+- [x] 0.6 Container runtime on macOS
 - [ ] 0.7 VM tool: first throwaway VM with cloud-init
 - [ ] 0.8 Reboot test: everything comes back by itself
 - [ ] 0.9 Review the setup ADRs and mark them Accepted
