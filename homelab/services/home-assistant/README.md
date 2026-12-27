@@ -81,7 +81,7 @@ do you need every line?
 3. Enable backups
 - disable Synology DSM integration: it requires an `admin` user, and HA (public on the internet) would store that password in plain text in `config/.storage`
 - From Settings -> System -> Backups -> set to "This system"
-- Emergency kit saved to 1Password
+- Emergency kit saved to Vaultwarden (ADR 010)
 - Test with a manual backup
 - Backups are stored on the NAS in `docker/home-assistant/config/backups/`
 

@@ -90,7 +90,7 @@ name (`1.1.1-types.js` → `1.1.1-types.md`), synced to Anki with AnkiOps (forma
   - Snippets used in questions ("what does this print?") are fine anywhere; verify them by running
     them first.
 - **No secrets in git.** `.env`, kubeconfigs, keys and tokens stay out (see `.gitignore`);
-  use `.env.example` with keys and no values. Credentials live in 1Password (homelab ADR 008).
+  use `.env.example` with keys and no values. Credentials live in Vaultwarden on the NAS (homelab ADR 010).
 - **Do not search the filesystem for credentials.** The learner provides them.
 - **The Mac mini is production.** Experiments run in containers or VMs, never directly on it.
   Ask before anything that installs, changes or restarts something on that host.

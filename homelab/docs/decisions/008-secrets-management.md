@@ -1,6 +1,6 @@
 # 008 Where lab credentials live
 
-**Status:** Accepted
+**Status:** Superseded by 010 (Vaultwarden on the NAS, 2026-12-27)
 **Date:** 2026-10-06
 **Decided in task:** before 0.3
 
