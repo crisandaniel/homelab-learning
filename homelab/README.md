@@ -117,7 +117,7 @@ reach them.
 | [007](docs/decisions/007-local-dns.md) | Hostnames and DNS in the lab | Proposed |
 | [008](docs/decisions/008-secrets-management.md) | Where lab credentials live | Superseded by 010 |
 | [009](docs/decisions/009-home-assistant-on-nas.md) | Where Home Assistant runs | Accepted |
-| [010](docs/decisions/010-vaultwarden-on-nas.md) | Self-hosted password manager | Proposed |
+| [010](docs/decisions/010-vaultwarden-on-nas.md) | Self-hosted password manager | Accepted |
 
 Ahead (no ADR yet): Helm vs. Kustomize · Argo CD vs. Flux · Prometheus/Grafana vs. alternatives ·
 Loki vs. alternatives · Sealed Secrets vs. SOPS · which real services to self-host.

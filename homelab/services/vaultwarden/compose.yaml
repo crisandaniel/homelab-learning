@@ -11,6 +11,9 @@ services:
       # "true" only for the first run, to create my account; then "false" + rebuild.
       # Other users join through organization invites, which still work with "false".
       SIGNUPS_ALLOWED: "false"
+      # Behind Cloudflare every request comes from cloudflared (one local IP).
+      # Use the real client IP for logs and the built-in login rate limit.
+      IP_HEADER: "CF-Connecting-IP"
     volumes:
       - ./vw-data/:/data/
     ports:

@@ -9,6 +9,14 @@ Both tracks, newest entry on top. Short is fine: date, track, task, what happene
 - Next:
 -->
 
+## 2026-12-27 · [homelab] vaultwarden
+- Did: Vaultwarden on the NAS behind Cloudflare Tunnel (`vault.learn2.dev`), 1Password imported,
+  apps on phone + Chrome, 2FA, sign-ups off, encrypted export on NAS + USB. ADR 010 accepted.
+- Broke: missing `vw-data` folder; 502 because the route used the LAN IP while the port was bound
+  to 127.0.0.1.
+- Next: step 2 (automatic backup + restore test), wife's account, SSH keys off the 1Password agent,
+  then cancel 1Password.
+
 ## 2026-12-11 · [homelab] 0.3 SSH keys
 - Did: key login from the laptop (`ssh fuzly`), Screen Sharing on LAN + Tailscale.
 - Decided: keep SSH password login on (LAN/tailnet only; fallback without the key).

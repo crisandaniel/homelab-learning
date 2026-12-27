@@ -11,16 +11,17 @@ done safely, restore testing, single point of failure, migration without a gap
 ## Step 1: running, reachable over HTTPS
 
 ### Requirements
-- [ ] A `compose.yaml` in this folder, written by you, with Vaultwarden from its official image
-- [ ] The image tag is a **specific version**
-- [ ] All data lives in a folder on the NAS disks and survives deleting the container
-- [ ] Nobody can create an account except you: public sign-ups are off once your user exists
-- [ ] The admin page is either off, or protected by a token stored **hashed** (never the plain value
+- [x] A `compose.yaml` in this folder, written by you, with Vaultwarden from its official image
+- [x] ~~The image tag is a **specific version**~~ kept `latest` on purpose; update = monthly rebuild (ADR 010)
+- [x] All data lives in a folder on the NAS disks and survives deleting the container
+- [x] Nobody can create an account except you: public sign-ups are off once your user exists
+- [x] The admin page is either off, or protected by a token stored **hashed** (never the plain value
       in the compose file or in git)
-- [ ] Reachable over HTTPS the way ADR 010 decided, with a valid certificate (no browser warning)
-- [ ] No secret values in git: use `.env` on the NAS + `.env.example` here
-- [ ] If public (Cloudflare Tunnel): 2FA on your account, `/admin` not reachable from the internet
+- [x] Reachable over HTTPS the way ADR 010 decided, with a valid certificate (no browser warning)
+- [x] No secret values in git (none needed yet: admin page off): use `.env` on the NAS + `.env.example` here
+- [x] If public (Cloudflare Tunnel): 2FA on your account, `/admin` not reachable from the internet
       without an extra login, and a rate limit on login attempts
+      (Vaultwarden's built-in login limit, per real IP via `IP_HEADER`; a Cloudflare rule is optional)
 
 ### Done when
 1. The web vault opens over HTTPS from your phone (outside the home Wi-Fi) and you log in.
@@ -31,7 +32,7 @@ done safely, restore testing, single point of failure, migration without a gap
 ### Requirements
 - [ ] The data folder is backed up automatically to a target that is **not** this NAS
 - [ ] The SQLite database is backed up in a consistent way (not a copy taken mid-write)
-- [ ] An encrypted export of the vault is stored offline
+- [x] An encrypted export of the vault is stored offline (NAS + USB, 2026-12-27)
 - [ ] The emergency sheet from ADR 010 exists, on paper
 
 ### Done when
@@ -41,9 +42,9 @@ done safely, restore testing, single point of failure, migration without a gap
 ## Step 3: migrate from 1Password
 
 ### Requirements
-- [ ] All items imported, including TOTP codes, attachments and passkeys you rely on
-- [ ] Bitwarden apps set up on every device; browser autofill works
-- [ ] References to 1Password in this repo updated (root `AGENTS.md`, HA README, ADR 008 → Superseded)
+- [x] All items imported, including TOTP codes, attachments and passkeys you rely on
+- [x] Bitwarden apps set up on every device; browser autofill works
+- [x] References to 1Password in this repo updated (root `AGENTS.md`, HA README, ADR 008 → Superseded)
 - [ ] The 1Password subscription stays active until you have used only Bitwarden for 2 weeks
 
 ### Done when
@@ -90,4 +91,12 @@ is different? (Does Vaultwarden need host networking?)
 ---
 
 ## What broke
-<!-- Fill in as you go. -->
+- **Bind mount failed: `vw-data` does not exist.** Synology Container Manager does not create
+  missing host folders (plain Docker does). Create `docker/vaultwarden/vw-data` in File Station first.
+- **502 Bad Gateway on Create account.** The tunnel route pointed at `http://192.168.1.209:8222`,
+  but the port is published on `127.0.0.1` only. `cloudflared` runs with `network_mode: host`, so
+  its `localhost` is the NAS: the route must be `http://localhost:8222`.
+- **Chrome:** the 1Password extension is force-installed by company policy and cannot be disabled;
+  turned off its autofill menu instead. Cmd+\ could not be assigned to Bitwarden; another shortcut is used.
+- **Import:** 1Password vaults land in one flat "My vault"; organise with folders (personal) and an
+  organization collection (shared with my wife).

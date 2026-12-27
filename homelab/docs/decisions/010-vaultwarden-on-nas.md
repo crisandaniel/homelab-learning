@@ -1,9 +1,9 @@
 # 010 Self-hosted password manager: Vaultwarden on the NAS
 
-**Status:** Proposed
+**Status:** Accepted
 **Date:** 2026-12-27
 **Decided in task:** side quest (`services/vaultwarden`)
-**Supersedes:** 008, once Accepted
+**Supersedes:** 008
 
 ## Context
 I want to leave 1Password and self-host my passwords. Vaultwarden is a lightweight server that is
@@ -68,7 +68,16 @@ Open questions before deciding:
 - Off-site backup target: another location, Synology C2, or a cloud bucket?
 
 ## Decision
-<!-- Written by me, once I decide. -->
+- Vaultwarden in a container on the NAS (option A), as a Container Manager project.
+- Public through the existing Cloudflare Tunnel at `vault.learn2.dev` (option 2): no VPN client
+  needed on any device, same as Home Assistant.
+- Image tag `latest` on purpose: no version bookkeeping; update = rebuild.
 
 ## Consequences
-<!-- What this makes easier, what it makes harder, what to revisit later. -->
+- No more 1Password subscription; my wife joins through an organization invite.
+- The login page is on the internet: security rests on the master password + 2FA, sign-ups off,
+  admin page off, built-in login rate limit per real IP (`IP_HEADER`). Cloudflare rule optional.
+- `latest` does not update by itself: rebuild monthly, and I cannot easily pin back to an older version.
+- Backups are mine. Until step 2 (automatic off-NAS backup + tested restore) is done, the encrypted
+  export on NAS + USB is the only copy besides 1Password; cancel 1Password only after step 2.
+- SSH keys still use the 1Password SSH agent: move them (Bitwarden agent or back on disk).
