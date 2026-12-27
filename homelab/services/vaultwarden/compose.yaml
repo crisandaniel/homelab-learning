@@ -8,7 +8,9 @@ services:
     restart: unless-stopped
     environment:
       DOMAIN: "https://vault.learn2.dev"
-      SIGNUPS_ALLOWED: "true"
+      # "true" only for the first run, to create my account; then "false" + rebuild.
+      # Other users join through organization invites, which still work with "false".
+      SIGNUPS_ALLOWED: "false"
     volumes:
       - ./vw-data/:/data/
     ports:
