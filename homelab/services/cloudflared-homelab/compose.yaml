@@ -1,0 +1,17 @@
+# Tunnel for the public services on the Mac mini (the NAS has its own).
+# Once: docker network create tunnel
+name: cloudflared-homelab
+
+services:
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?}
+    networks:
+      - tunnel
+
+networks:
+  tunnel:
+    external: true
