@@ -25,3 +25,10 @@ coverage/
 
 # Home Assistant
 homelab/services/home-assistant/config/
+
+# Terraform: state can hold secrets. Commit .terraform.lock.hcl.
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan

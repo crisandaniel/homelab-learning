@@ -1,0 +1,19 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DenyUntaggedVpcAndInstance",
+      "Effect": "Deny",
+      "Action": ["ec2:CreateVpc", "ec2:RunInstances"],
+      "Resource": ["arn:aws:ec2:*:*:vpc/*", "arn:aws:ec2:*:*:instance/*"],
+      "Condition": { "Null": { "aws:RequestTag/project": "true" } }
+    },
+    {
+      "Sid": "DenyMissingLabTag",
+      "Effect": "Deny",
+      "Action": ["ec2:CreateVpc", "ec2:RunInstances"],
+      "Resource": ["arn:aws:ec2:*:*:vpc/*", "arn:aws:ec2:*:*:instance/*"],
+      "Condition": { "Null": { "aws:RequestTag/lab": "true" } }
+    }
+  ]
+}

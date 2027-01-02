@@ -1,0 +1,24 @@
+{
+  "tags": {
+    "project": {
+      "tag_key": {"@@assign": "project"},
+      "tag_value": {"@@assign": ["arch-course"]},
+      "enforced_for": {"@@assign": ["ec2:vpc", "ec2:instance"]}
+    },
+    "lab": {
+      "tag_key": {"@@assign": "lab"},
+      "tag_value": {"@@assign": ["0*", "1*"]},
+      "enforced_for": {"@@assign": ["ec2:vpc", "ec2:instance"]}
+    },
+    "owner": {
+      "tag_key": {"@@assign": "owner"},
+      "tag_value": {"@@assign": ["daniel"]},
+      "enforced_for": {"@@assign": ["ec2:vpc", "ec2:instance"]}
+    },
+    "managed-by": {
+      "tag_key": {"@@assign": "managed-by"},
+      "tag_value": {"@@assign": ["console", "cli", "terraform", "cloudformation"]},
+      "enforced_for": {"@@assign": ["ec2:vpc", "ec2:instance"]}
+    }
+  }
+}

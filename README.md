@@ -6,6 +6,7 @@ Two learning tracks, one method: **understand concepts, build things from scratc
 |---|---|---|---|
 | **Dev** | JavaScript → TypeScript → React → Node → Next.js → ship it | Main: 3–4 sessions a week | [`dev/README.md`](dev/README.md) |
 | **Homelab** | Linux → Docker → Compose → Kubernetes, on a Mac mini + Synology | Secondary: 1–2 sessions a week | [`homelab/README.md`](homelab/README.md) |
+| **AWS** | Accounts, IAM, networking, compute, storage… alongside the Architecting on AWS course | Side track, driven by the course | [`aws/README.md`](aws/README.md) |
 
 They meet at the end: dev projects run in Docker from day one and get deployed on the home lab.
 
@@ -19,8 +20,7 @@ learn a concept → close the material → build / explain it myself → verify 
 2. **Predict** what code or a command will do before running it.
 3. **Stuck for more than 20 minutes:** open the next hint, or ask the agent, saying first what I tried.
 4. **Done when** a verifiable check passes, never "I think I understand".
-5. **Close the task:** "In my own words" (Romanian is fine), 1–3 flashcards, a journal entry,
-   tick the box, commit.
+5. **Close the task:** a short journal entry, tick the box, commit.
 6. **End of a stage or phase:** tag it and ask the agent for a quiz.
 
 **AI is a mentor, not a ghostwriter.** No AI autocomplete in this repo while learning; the agent
